@@ -1,59 +1,24 @@
 import { View } from './View.js';
 
+// MANTIDO: acompanhamento de loss e accuracy com TensorFlow.js Vis.
 export class TFVisorView extends View {
-    #logs = [];
-    #lossPoints = [];
-    #accPoints = [];
-    #isVisOpen = false;
-    constructor() {
-        super();
-    }
-
-    resetDashboard() {
-        this.#logs = [];
-        this.#lossPoints = [];
-        this.#accPoints = [];
-    }
-
-    handleTrainingLog(log) {
-        if (!this.#isVisOpen) {
-            tfvis.visor().open();
-            this.#isVisOpen = true;
-        }
-
-        const { epoch, loss, accuracy } = log;
-        this.#lossPoints.push({ x: epoch, y: loss });
-        this.#accPoints.push({ x: epoch, y: accuracy });
-        this.#logs.push(log);
-
-        tfvis.render.linechart(
-            {
-                name: 'Precisão do Modelo',
-                tab: 'Treinamento',
-                style: { display: 'inline-block', width: '49%' }
-            },
-            { values: this.#accPoints, series: ['precisão'] },
-            {
-                xLabel: 'Época (Ciclos de Treinamento)',
-                yLabel: 'Precisão (%)',
-                height: 300
-            }
-        );
-
-        tfvis.render.linechart(
-            {
-                name: 'Erro de Treinamento',
-                tab: 'Treinamento',
-                style: { display: 'inline-block', width: '49%' }
-            },
-            { values: this.#lossPoints, series: ['erros'] },
-            {
-                xLabel: 'Época (Ciclos de Treinamento)',
-                yLabel: 'Valor do Erro',
-                height: 300
-            }
-        );
-
-    }
-
+  #accPoints = [];
+  #lossPoints = [];
+  resetDashboard() {
+    this.#accPoints = [];
+    this.#lossPoints = [];
+  }
+  handleTrainingLog({ epoch, loss, accuracy }) {
+    if (!globalThis.tfvis) return; // Vis é opcional; o treino continua se o CDN falhar.
+    this.#accPoints.push({ x: epoch + 1, y: accuracy * 100 });
+    this.#lossPoints.push({ x: epoch + 1, y: loss });
+    const visor = tfvis.visor();
+    if (!visor.isOpen()) visor.open();
+    tfvis.render.linechart({ name: 'Acurácia', tab: 'Treinamento' },
+      { values: this.#accPoints, series: ['Acurácia'] },
+      { xLabel: 'Época', yLabel: 'Acurácia (%)', height: 280 });
+    tfvis.render.linechart({ name: 'Perda (loss)', tab: 'Treinamento' },
+      { values: this.#lossPoints, series: ['Perda'] },
+      { xLabel: 'Época', yLabel: 'Binary crossentropy', height: 280 });
+  }
 }

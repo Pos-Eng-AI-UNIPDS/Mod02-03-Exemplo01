@@ -1,121 +1,392 @@
 [
-    {
-        "id": 1,
-        "name": "Ana Lima",
-        "age": 25,
-        "purchases": [
-            {
-                "id": 1,
-                "name": "Fones de Ouvido Sem Fio",
-                "category": "eletrônicos",
-                "price": 129.99,
-                "color": "preto"
-            },
-            {
-                "id": 2,
-                "name": "Relógio Inteligente",
-                "category": "eletrônicos",
-                "price": 199.99,
-                "color": "prata"
-            }
-        ]
-    },
-    {
-        "id": 2,
-        "name": "Bruno Ferreira",
-        "age": 27,
-        "purchases": [
-            {
-                "id": 1,
-                "name": "Fones de Ouvido Sem Fio",
-                "category": "eletrônicos",
-                "price": 129.99,
-                "color": "preto"
-            },
-            {
-                "id": 3,
-                "name": "Caixa de Som Bluetooth",
-                "category": "eletrônicos",
-                "price": 89.99,
-                "color": "azul"
-            }
-        ]
-    },
-    {
-        "id": 3,
-        "name": "Camila Souza",
-        "age": 30,
-        "purchases": [
-            {
-                "id": 4,
-                "name": "Camiseta Estampada",
-                "category": "vestuário",
-                "price": 49.99,
-                "color": "vermelho"
-            },
-            {
-                "id": 5,
-                "name": "Calça Jeans Slim",
-                "category": "vestuário",
-                "price": 99.99,
-                "color": "azul"
-            }
-        ]
-    },
-    {
-        "id": 4,
-        "name": "Diego Almeida",
-        "age": 22,
-        "purchases": [
-            {
-                "id": 2,
-                "name": "Relógio Inteligente",
-                "category": "eletrônicos",
-                "price": 199.99,
-                "color": "prata"
-            },
-            {
-                "id": 3,
-                "name": "Caixa de Som Bluetooth",
-                "category": "eletrônicos",
-                "price": 89.99,
-                "color": "azul"
-            },
-            {
-                "id": 6,
-                "name": "Tênis Esportivo",
-                "category": "calçados",
-                "price": 149.99,
-                "color": "branco"
-            }
-        ]
-    },
-    {
-        "id": 5,
-        "name": "Eduarda Nunes",
-        "age": 28,
-        "purchases": [
-            {
-                "id": 1,
-                "name": "Fones de Ouvido Sem Fio",
-                "category": "eletrônicos",
-                "price": 129.99,
-                "color": "preto"
-            },
-            {
-                "id": 6,
-                "name": "Tênis Esportivo",
-                "category": "calçados",
-                "price": 149.99,
-                "color": "branco"
-            },
-            {
-                "id": 5,
-                "name": "Calça Jeans Slim",
-                "category": "vestuário",
-                "price": 99.99,
-                "color": "azul"
-            }
-        ]
-    }
+  {
+    "id": 1,
+    "name": "Ana Lima",
+    "favoriteGenre": "Ficção científica",
+    "preferredDecade": 1990,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      1,
+      2,
+      6,
+      24
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Bruno Ferreira",
+    "favoriteGenre": "Ficção científica",
+    "preferredDecade": 1990,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      2,
+      1,
+      6,
+      24
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Camila Souza",
+    "favoriteGenre": "Drama",
+    "preferredDecade": 1990,
+    "preferredDuration": "longo",
+    "likedMovieIds": [
+      3,
+      4,
+      7,
+      17
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Diego Almeida",
+    "favoriteGenre": "Comédia",
+    "preferredDecade": 1990,
+    "preferredDuration": "longo",
+    "likedMovieIds": [
+      4,
+      5,
+      6,
+      11
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Eduarda Nunes",
+    "favoriteGenre": "Animação",
+    "preferredDecade": 1990,
+    "preferredDuration": "curto",
+    "likedMovieIds": [
+      5,
+      10,
+      18,
+      27
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Felipe Martins",
+    "favoriteGenre": "Comédia",
+    "preferredDecade": 1990,
+    "preferredDuration": "curto",
+    "likedMovieIds": [
+      6,
+      5,
+      4,
+      11
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Gabriela Costa",
+    "favoriteGenre": "Ação",
+    "preferredDecade": 2000,
+    "preferredDuration": "longo",
+    "likedMovieIds": [
+      7,
+      12,
+      1,
+      21
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Henrique Rocha",
+    "favoriteGenre": "Aventura",
+    "preferredDecade": 2000,
+    "preferredDuration": "longo",
+    "likedMovieIds": [
+      8,
+      10,
+      23,
+      30
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Isabela Santos",
+    "favoriteGenre": "Drama",
+    "preferredDecade": 2000,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      9,
+      7,
+      16,
+      19
+    ]
+  },
+  {
+    "id": 10,
+    "name": "João Pedro",
+    "favoriteGenre": "Aventura",
+    "preferredDecade": 2000,
+    "preferredDuration": "curto",
+    "likedMovieIds": [
+      10,
+      8,
+      27,
+      15
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Karina Oliveira",
+    "favoriteGenre": "Comédia",
+    "preferredDecade": 2000,
+    "preferredDuration": "curto",
+    "likedMovieIds": [
+      11,
+      6,
+      5,
+      29
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Lucas Monteiro",
+    "favoriteGenre": "Suspense",
+    "preferredDecade": 2000,
+    "preferredDuration": "longo",
+    "likedMovieIds": [
+      12,
+      9,
+      13,
+      3
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Mariana Ribeiro",
+    "favoriteGenre": "Ficção científica",
+    "preferredDecade": 2010,
+    "preferredDuration": "longo",
+    "likedMovieIds": [
+      13,
+      17,
+      23,
+      30
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Nicolas Barbosa",
+    "favoriteGenre": "Comédia",
+    "preferredDecade": 2010,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      14,
+      16,
+      24,
+      25
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Olivia Pereira",
+    "favoriteGenre": "Fantasia",
+    "preferredDecade": 2010,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      15,
+      25,
+      8,
+      28
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Paulo Cardoso",
+    "favoriteGenre": "Comédia",
+    "preferredDecade": 2010,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      16,
+      14,
+      24,
+      25
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Renata Dias",
+    "favoriteGenre": "Ficção científica",
+    "preferredDecade": 2010,
+    "preferredDuration": "longo",
+    "likedMovieIds": [
+      17,
+      13,
+      23,
+      30
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Sérgio Alves",
+    "favoriteGenre": "Drama",
+    "preferredDecade": 2010,
+    "preferredDuration": "curto",
+    "likedMovieIds": [
+      18,
+      19,
+      17,
+      16
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Tatiana Araujo",
+    "favoriteGenre": "Romance",
+    "preferredDecade": 2010,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      19,
+      20,
+      21,
+      22
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Vitor Machado",
+    "favoriteGenre": "Suspense",
+    "preferredDecade": 2010,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      20,
+      22,
+      13,
+      9
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Wesley Teixeira",
+    "favoriteGenre": "Animação",
+    "preferredDecade": 2010,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      21,
+      14,
+      18,
+      27
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Yasmin Borges",
+    "favoriteGenre": "Suspense",
+    "preferredDecade": 2010,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      22,
+      20,
+      13,
+      9
+    ]
+  },
+  {
+    "id": 23,
+    "name": "André Fernandes",
+    "favoriteGenre": "Ficção científica",
+    "preferredDecade": 2020,
+    "preferredDuration": "longo",
+    "likedMovieIds": [
+      23,
+      30,
+      24,
+      17
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Bianca Medeiros",
+    "favoriteGenre": "Comédia",
+    "preferredDecade": 2020,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      24,
+      25,
+      29,
+      16
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Caio Carvalho",
+    "favoriteGenre": "Comédia",
+    "preferredDecade": 2020,
+    "preferredDuration": "medio",
+    "likedMovieIds": [
+      25,
+      24,
+      29,
+      16
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Daniela Ribeiro",
+    "favoriteGenre": "Suspense",
+    "preferredDecade": 2020,
+    "preferredDuration": "longo",
+    "likedMovieIds": [
+      26,
+      13,
+      12,
+      3
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Elisa Santos",
+    "favoriteGenre": "Animação",
+    "preferredDecade": 2020,
+    "preferredDuration": "curto",
+    "likedMovieIds": [
+      27,
+      29,
+      18,
+      10
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Fernando Gomes",
+    "favoriteGenre": "Fantasia",
+    "preferredDecade": 2020,
+    "preferredDuration": "longo",
+    "likedMovieIds": [
+      28,
+      25,
+      8,
+      15
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Giovana Ribeiro",
+    "favoriteGenre": "Animação",
+    "preferredDecade": 2020,
+    "preferredDuration": "curto",
+    "likedMovieIds": [
+      29,
+      27,
+      18,
+      10
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Hugo Mendes",
+    "favoriteGenre": "Aventura",
+    "preferredDecade": 2020,
+    "preferredDuration": "longo",
+    "likedMovieIds": [
+      30,
+      23,
+      27,
+      8
+    ]
+  }
 ]

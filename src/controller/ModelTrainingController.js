@@ -1,75 +1,43 @@
 export class ModelController {
-    #modelView;
-    #userService;
-    #events;
-    #currentUser = null;
-    #alreadyTrained = false;
-    constructor({
-        modelView,
-        userService,
-        events,
-    }) {
-        this.#modelView = modelView;
-        this.#userService = userService;
-        this.#events = events;
-
-        this.init();
-    }
-
-    static init(deps) {
-        return new ModelController(deps);
-    }
-
-    async init() {
-        this.setupCallbacks();
-    }
-
-    setupCallbacks() {
-        this.#modelView.registerTrainModelCallback(this.handleTrainModel.bind(this));
-        this.#modelView.registerRunRecommendationCallback(this.handleRunRecommendation.bind(this));
-
-        this.#events.onUserSelected((user) => {
-            this.#currentUser = user;
-            if (!this.#alreadyTrained) return
-            this.#modelView.enableRecommendButton();
-        });
-
-        this.#events.onTrainingComplete(() => {
-            this.#alreadyTrained = true;
-            if (!this.#currentUser) return
-            this.#modelView.enableRecommendButton();
-        })
-
-        this.#events.onUsersUpdated(
-            async (...data) => {
-                return this.refreshUsersPurchaseData(...data);
-            }
-        );
-        this.#events.onProgressUpdate(
-            (progress) => {
-                this.handleTrainingProgressUpdate(progress);
-            }
-        );
-
-    }
-
-
-    async handleTrainModel() {
-        const users = await this.#userService.getUsers();
-
-        this.#events.dispatchTrainModel(users);
-    }
-
-    handleTrainingProgressUpdate(progress) {
-        this.#modelView.updateTrainingProgress(progress);
-    }
-    async handleRunRecommendation() {
-        const currentUser = this.#currentUser;
-        const updatedUser = await this.#userService.getUserById(currentUser.id);
-        this.#events.dispatchRecommend(updatedUser);
-    }
-
-    async refreshUsersPurchaseData({ users }) {
-        this.#modelView.renderAllUsersPurchases(users);
-    }
+  #modelView;
+  #userService;
+  #movieService;
+  #events;
+  #currentUser;
+  #trained = false;
+  constructor({ modelView, userService, movieService, events }) {
+    this.#modelView = modelView;
+    this.#userService = userService;
+    this.#movieService = movieService;
+    this.#events = events;
+    modelView.registerTrainModelCallback(this.handleTrainModel.bind(this));
+    modelView.registerRunRecommendationCallback(() => this.#events.dispatchRecommend(this.#currentUser));
+    events.onUserSelected(user => {
+      this.#currentUser = user;
+      if (this.#trained) modelView.enableRecommendButton();
+    });
+    events.onTrainModel(() => {
+      this.#trained = false;
+      modelView.startTraining();
+    });
+    events.onProgressUpdate(progress => modelView.updateTrainingProgress(progress));
+    events.onTrainingComplete(stats => {
+      this.#trained = true;
+      modelView.trainingComplete(stats);
+      if (this.#currentUser) {
+        modelView.enableRecommendButton();
+        events.dispatchRecommend(this.#currentUser);
+      }
+    });
+    events.onTrainingError(({ message }) => modelView.trainingError(message));
+    events.onUsersUpdated(async ({ users }) => {
+      const movies = await this.#movieService.getMovies();
+      modelView.renderAllUsersLikes(users, movies);
+    });
+  }
+  static init(deps) { return new ModelController(deps); }
+  async handleTrainModel() {
+    const users = await this.#userService.getUsers();
+    this.#events.dispatchTrainModel(users);
+  }
 }

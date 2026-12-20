@@ -1,0 +1,10 @@
+<div class="col-sm-6 col-lg-4 col-xl-3">
+  <article class="card movie-card">
+    <div class="card-body d-flex flex-column">
+      <h3 class="h5 card-title">{{name}}</h3>
+      <p class="movie-metadata mb-2">{{genres}} · {{year}} · {{duration}} min</p>
+      <p class="movie-score">{{scoreText}}</p>
+      <button type="button" class="btn {{buttonClass}} like-movie-btn" data-id="{{id}}" {{disabled}}>{{buttonText}}</button>
+    </div>
+  </article>
+</div>

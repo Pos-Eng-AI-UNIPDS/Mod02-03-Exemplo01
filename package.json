@@ -1,22 +1,23 @@
 {
-    "name": "ecommerce-recomendations-with-ml",
-    "version": "1.0.0",
-    "description": "An e-commerce recommendation system with TensorFlow.js",
-    "main": "index.js",
-    "type": "module",
-    "scripts": {
-        "start": "browser-sync start --server . --files \"index.html,style.css,data/**/*.json,src/**/*.js\" --port 3000",
-        "test": "echo \"Error: no test specified\" && exit 1"
-    },
-    "keywords": [
-        "ecommerce",
-        "tensorflow",
-        "recommendation",
-        "javascript"
-    ],
-    "author": "",
-    "license": "ISC",
-    "devDependencies": {
-        "browser-sync": "^3.0.4"
-    }
+  "name": "recomendacao-filmes-tensorflowjs",
+  "version": "1.0.0",
+  "description": "Estudo de recomendacao de filmes com TensorFlow.js e Web Workers",
+  "type": "module",
+  "scripts": {
+    "start": "browser-sync start --server . --files \"index.html,style.css,data/**/*.json,src/**/*.js,src/**/*.html\" --port 3000",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "filmes",
+    "recomendacao",
+    "tensorflow",
+    "machine-learning"
+  ],
+  "license": "ISC",
+  "devDependencies": {
+    "browser-sync": "^3.0.4"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0"
+  }
 }

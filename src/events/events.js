@@ -1,148 +1,33 @@
-import { events } from "./constants.js";
+import { events } from './constants.js';
 
+// MANTIDO: comunicação desacoplada via eventos de documento (CustomEvent).
 export default class Events {
+  static listen(type, callback) { document.addEventListener(type, event => callback(event.detail)); }
+  static emit(type, detail) { document.dispatchEvent(new CustomEvent(type, { detail })); }
 
+  static onUserSelected(cb) { this.listen(events.userSelected, cb); }
+  static dispatchUserSelected(data) { this.emit(events.userSelected, data); }
+  static onUsersUpdated(cb) { this.listen(events.usersUpdated, cb); }
+  static dispatchUsersUpdated(data) { this.emit(events.usersUpdated, data); }
 
-    static onTrainingComplete(callback) {
-        document.addEventListener(events.trainingComplete, (event) => {
-            return callback(event.detail);
-        });
-    }
-    static dispatchTrainingComplete(data) {
-        const event = new CustomEvent(events.trainingComplete, {
-            detail: data
-        });
-        document.dispatchEvent(event);
-    }
+  static onMovieLiked(cb) { this.listen(events.movieLiked, cb); }
+  static dispatchMovieLiked(data) { this.emit(events.movieLiked, data); }
+  static onMovieUnliked(cb) { this.listen(events.movieUnliked, cb); }
+  static dispatchMovieUnliked(data) { this.emit(events.movieUnliked, data); }
 
-    static onRecommend(callback) {
-        document.addEventListener(events.recommend, (event) => {
-            return callback(event.detail);
-        });
-    }
-    static dispatchRecommend(data) {
-        const event = new CustomEvent(events.recommend, {
-            detail: data
-        });
-        document.dispatchEvent(event);
-    }
+  static onTrainModel(cb) { this.listen(events.modelTrain, cb); }
+  static dispatchTrainModel(data) { this.emit(events.modelTrain, data); }
+  static onTrainingComplete(cb) { this.listen(events.trainingComplete, cb); }
+  static dispatchTrainingComplete(data) { this.emit(events.trainingComplete, data); }
+  static onTrainingError(cb) { this.listen(events.trainingError, cb); }
+  static dispatchTrainingError(data) { this.emit(events.trainingError, data); }
+  static onProgressUpdate(cb) { this.listen(events.modelProgressUpdate, cb); }
+  static dispatchProgressUpdate(data) { this.emit(events.modelProgressUpdate, data); }
 
-    static onRecommendationsReady(callback) {
-        document.addEventListener(events.recommendationsReady, (event) => {
-            return callback(event.detail);
-        });
-    }
-    static dispatchRecommendationsReady(data) {
-        const event = new CustomEvent(events.recommendationsReady, {
-            detail: data
-        });
-        document.dispatchEvent(event);
-    }
-
-    static onTrainModel(callback) {
-        document.addEventListener(events.modelTrain, (event) => {
-            return callback(event.detail);
-        });
-    }
-    static dispatchTrainModel(data) {
-        const event = new CustomEvent(events.modelTrain, {
-            detail: data
-        });
-        document.dispatchEvent(event);
-    }
-
-    static onTFVisLogs(callback) {
-        document.addEventListener(events.tfvisLogs, (event) => {
-            return callback(event.detail);
-        });
-    }
-
-    static dispatchTFVisLogs(data) {
-        const event = new CustomEvent(events.tfvisLogs, {
-            detail: data
-        });
-        document.dispatchEvent(event);
-    }
-
-    static onTFVisorData(callback) {
-        document.addEventListener(events.tfvisData, (event) => {
-            return callback(event.detail);
-        });
-    }
-    static dispatchTFVisorData(data) {
-        const event = new CustomEvent(events.tfvisData, {
-            detail: data
-        });
-        document.dispatchEvent(event);
-    }
-
-    static onProgressUpdate(callback) {
-        document.addEventListener(events.modelProgressUpdate, (event) => {
-            return callback(event.detail);
-        });
-    }
-
-    static dispatchProgressUpdate(progressData) {
-        const event = new CustomEvent(events.modelProgressUpdate, {
-            detail: progressData
-        });
-        document.dispatchEvent(event);
-    }
-
-
-    static onUserSelected(callback) {
-        document.addEventListener(events.userSelected, (event) => {
-            return callback(event.detail);
-        });
-    }
-    static dispatchUserSelected(data) {
-        const event = new CustomEvent(events.userSelected, {
-            detail: data
-        });
-        document.dispatchEvent(event);
-    }
-
-    static onUsersUpdated(callback) {
-        document.addEventListener(events.usersUpdated, (event) => {
-            return callback(event.detail);
-        });
-    }
-    static dispatchUsersUpdated(data) {
-        const event = new CustomEvent(events.usersUpdated, {
-            detail: data
-        });
-        document.dispatchEvent(event);
-    }
-
-
-    static onPurchaseAdded(callback) {
-        document.addEventListener(events.purchaseAdded, (event) => {
-            return callback(event.detail);
-        });
-    }
-    static dispatchPurchaseAdded(data) {
-        const event = new CustomEvent(events.purchaseAdded, {
-            detail: data
-        });
-        document.dispatchEvent(event);
-    }
-
-    static onPurchaseRemoved(callback) {
-        document.addEventListener(events.purchaseRemoved, (event) => {
-            return callback(event.detail);
-        });
-    }
-
-    static dispatchEventPurchaseRemoved(data) {
-        const event = new CustomEvent(events.purchaseRemoved, {
-            detail: data
-        });
-        document.dispatchEvent(event);
-    }
-
-    static onProgressUpdate(callback) {
-        document.addEventListener(events.modelProgressUpdate, (event) => {
-            return callback(event.detail);
-        });
-    }
+  static onRecommend(cb) { this.listen(events.recommend, cb); }
+  static dispatchRecommend(data) { this.emit(events.recommend, data); }
+  static onRecommendationsReady(cb) { this.listen(events.recommendationsReady, cb); }
+  static dispatchRecommendationsReady(data) { this.emit(events.recommendationsReady, data); }
+  static onTFVisLogs(cb) { this.listen(events.tfVisLogs, cb); }
+  static dispatchTFVisLogs(data) { this.emit(events.tfVisLogs, data); }
 }

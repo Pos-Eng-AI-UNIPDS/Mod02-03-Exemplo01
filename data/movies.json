@@ -1,0 +1,301 @@
+[
+  {
+    "id": 1,
+    "name": "Matrix",
+    "year": 1999,
+    "duration": 136,
+    "genres": [
+      "Ficção científica",
+      "Ação"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Jurassic Park",
+    "year": 1993,
+    "duration": 127,
+    "genres": [
+      "Aventura",
+      "Ficção científica"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Pulp Fiction",
+    "year": 1994,
+    "duration": 154,
+    "genres": [
+      "Drama",
+      "Suspense"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Forrest Gump",
+    "year": 1994,
+    "duration": 142,
+    "genres": [
+      "Drama",
+      "Comédia"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Toy Story",
+    "year": 1995,
+    "duration": 81,
+    "genres": [
+      "Animação",
+      "Comédia"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "MIB: Homens de Preto",
+    "year": 1997,
+    "duration": 98,
+    "genres": [
+      "Ficção científica",
+      "Comédia"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Gladiador",
+    "year": 2000,
+    "duration": 155,
+    "genres": [
+      "Ação",
+      "Drama"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "O Senhor dos Anéis: A Sociedade do Anel",
+    "year": 2001,
+    "duration": 178,
+    "genres": [
+      "Fantasia",
+      "Aventura"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Cidade de Deus",
+    "year": 2002,
+    "duration": 130,
+    "genres": [
+      "Drama",
+      "Suspense"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Procurando Nemo",
+    "year": 2003,
+    "duration": 100,
+    "genres": [
+      "Animação",
+      "Aventura"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Meninas Malvadas",
+    "year": 2004,
+    "duration": 97,
+    "genres": [
+      "Comédia"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Batman: O Cavaleiro das Trevas",
+    "year": 2008,
+    "duration": 152,
+    "genres": [
+      "Ação",
+      "Suspense"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "A Origem",
+    "year": 2010,
+    "duration": 148,
+    "genres": [
+      "Ficção científica",
+      "Suspense"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Toy Story 3",
+    "year": 2010,
+    "duration": 103,
+    "genres": [
+      "Animação",
+      "Comédia"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Harry Potter e as Relíquias da Morte: Parte 2",
+    "year": 2011,
+    "duration": 130,
+    "genres": [
+      "Fantasia",
+      "Aventura"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Intocáveis",
+    "year": 2011,
+    "duration": 112,
+    "genres": [
+      "Drama",
+      "Comédia"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Interestelar",
+    "year": 2014,
+    "duration": 169,
+    "genres": [
+      "Ficção científica",
+      "Drama"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Divertida Mente",
+    "year": 2015,
+    "duration": 95,
+    "genres": [
+      "Animação",
+      "Drama"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "La La Land",
+    "year": 2016,
+    "duration": 128,
+    "genres": [
+      "Romance",
+      "Drama"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Corra!",
+    "year": 2017,
+    "duration": 104,
+    "genres": [
+      "Terror",
+      "Suspense"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Homem-Aranha no Aranhaverso",
+    "year": 2018,
+    "duration": 117,
+    "genres": [
+      "Animação",
+      "Ação"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Parasita",
+    "year": 2019,
+    "duration": 132,
+    "genres": [
+      "Drama",
+      "Suspense"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Duna",
+    "year": 2021,
+    "duration": 155,
+    "genres": [
+      "Ficção científica",
+      "Aventura"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Tudo em Todo Lugar ao Mesmo Tempo",
+    "year": 2022,
+    "duration": 139,
+    "genres": [
+      "Ficção científica",
+      "Comédia"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Barbie",
+    "year": 2023,
+    "duration": 114,
+    "genres": [
+      "Comédia",
+      "Fantasia"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Oppenheimer",
+    "year": 2023,
+    "duration": 180,
+    "genres": [
+      "Drama",
+      "Suspense"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Super Mario Bros.: O Filme",
+    "year": 2023,
+    "duration": 92,
+    "genres": [
+      "Animação",
+      "Aventura"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Pobres Criaturas",
+    "year": 2023,
+    "duration": 141,
+    "genres": [
+      "Drama",
+      "Fantasia"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Divertida Mente 2",
+    "year": 2024,
+    "duration": 96,
+    "genres": [
+      "Animação",
+      "Comédia"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Duna: Parte Dois",
+    "year": 2024,
+    "duration": 166,
+    "genres": [
+      "Ficção científica",
+      "Aventura"
+    ]
+  }
+]

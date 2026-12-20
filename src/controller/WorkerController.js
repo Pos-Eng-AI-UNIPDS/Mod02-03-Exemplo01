@@ -1,79 +1,43 @@
-import { workerEvents } from "../events/constants.js";
+import { workerEvents } from '../events/constants.js';
 
 export class WorkerController {
-    #worker;
-    #events;
-    #alreadyTrained = false;
-    constructor({ worker, events }) {
-        this.#worker = worker;
-        this.#events = events;
-        this.#alreadyTrained = false;
-        this.init();
-    }
-
-    async init() {
-        this.setupCallbacks();
-    }
-
-    static init(deps) {
-        return new WorkerController(deps);
-    }
-
-    setupCallbacks() {
-        this.#events.onTrainModel((data) => {
-            this.#alreadyTrained = false;
-            this.triggerTrain(data);
-        });
-        this.#events.onTrainingComplete(() => {
-            this.#alreadyTrained = true;
-        });
-
-        this.#events.onRecommend((data) => {
-            if (!this.#alreadyTrained) return
-
-            this.triggerRecommend(data);
-
-        });
-
-        const eventsToIgnoreLogs = [
-            workerEvents.progressUpdate,
-            workerEvents.trainingLog,
-            workerEvents.tfVisData,
-            workerEvents.tfVisLogs,
-            workerEvents.trainingComplete,
-        ]
-        this.#worker.onmessage = (event) => {
-            if (!eventsToIgnoreLogs.includes(event.data.type))
-                console.log(event.data);
-
-            if (event.data.type === workerEvents.progressUpdate) {
-                this.#events.dispatchProgressUpdate(event.data.progress);
-            }
-
-            if (event.data.type === workerEvents.trainingComplete) {
-                this.#events.dispatchTrainingComplete(event.data);
-            }
-
-            // Handle tfvis data from the worker for initial visualization
-            if (event.data.type === workerEvents.tfVisData) {
-                this.#events.dispatchTFVisorData(event.data.data);
-            }
-
-            // Handle tfvis recommendation data
-            if (event.data.type === workerEvents.trainingLog) {
-                this.#events.dispatchTFVisLogs(event.data);
-            }
-            if (event.data.type === workerEvents.recommend) {
-                this.#events.dispatchRecommendationsReady(event.data);
-            }
-        };
-    }
-
-    triggerTrain(users) {
-        this.#worker.postMessage({ action: workerEvents.trainModel, users });
-    }
-
-    triggerRecommend(user) {
-        this.#worker.postMessage({ action: workerEvents.recommend, user });
-    }
+  #worker;
+  #events;
+  #trained = false;
+  constructor({ worker, events }) {
+    this.#worker = worker;
+    this.#events = events;
+    this.setupCallbacks();
+  }
+  static init(deps) { return new WorkerController(deps); }
+  setupCallbacks() {
+    this.#events.onTrainModel(users => {
+      this.#trained = false;
+      this.#worker.postMessage({ action: workerEvents.trainModel, users });
+    });
+    this.#events.onRecommend(user => {
+      if (this.#trained && user) this.#worker.postMessage({ action: workerEvents.recommend, user });
+    });
+    this.#worker.addEventListener('message', ({ data }) => {
+      switch (data.type) {
+        case workerEvents.progressUpdate: this.#events.dispatchProgressUpdate(data.progress); break;
+        case workerEvents.trainingLog: this.#events.dispatchTFVisLogs(data); break;
+        case workerEvents.trainingComplete:
+          this.#trained = true;
+          this.#events.dispatchTrainingComplete(data.stats);
+          break;
+        case workerEvents.trainingError:
+          this.#trained = false;
+          this.#events.dispatchTrainingError({ message: data.message });
+          break;
+        case workerEvents.recommend:
+          this.#events.dispatchRecommendationsReady(data);
+          break;
+      }
+    });
+    this.#worker.addEventListener('error', event => {
+      this.#trained = false;
+      this.#events.dispatchTrainingError({ message: event.message || 'Falha ao carregar o Worker.' });
+    });
+  }
 }

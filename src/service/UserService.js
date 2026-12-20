@@ -1,47 +1,29 @@
 export class UserService {
-    #storageKey = 'ew-academy-users';
-
-    async getDefaultUsers() {
-        const response = await fetch('./data/users.json');
-        const users = await response.json();
-        this.#setStorage(users);
-
-        return users;
+  #storageKey = 'estudo-recomendacao-filmes-users-v1';
+  async getDefaultUsers() {
+    const response = await fetch('./data/users.json');
+    if (!response.ok) throw new Error('Não foi possível carregar os usuários.');
+    return response.json();
+  }
+  async initialize(newUser) {
+    const current = sessionStorage.getItem(this.#storageKey);
+    if (!current) {
+      const defaults = await this.getDefaultUsers();
+      this.#setStorage([newUser, ...defaults]);
     }
-
-    async getUsers() {
-        const users = this.#getStorage();
-        return users;
-    }
-
-    async getUserById(userId) {
-        const users = this.#getStorage();
-        return users.find(user => user.id === userId);
-    }
-
-    async updateUser(user) {
-        const users = this.#getStorage();
-        const userIndex = users.findIndex(u => u.id === user.id);
-
-        users[userIndex] = { ...users[userIndex], ...user };
-        this.#setStorage(users);
-
-        return users[userIndex];
-    }
-
-    async addUser(user) {
-        const users = this.#getStorage();
-        this.#setStorage([user, ...users]);
-    }
-
-    #getStorage() {
-        const data = sessionStorage.getItem(this.#storageKey);
-        return data ? JSON.parse(data) : [];
-    }
-
-    #setStorage(data) {
-        sessionStorage.setItem(this.#storageKey, JSON.stringify(data));
-    }
-
-
+    return this.getUsers();
+  }
+  async getUsers() { return this.#getStorage(); }
+  async getUserById(id) { return this.#getStorage().find(user => user.id === Number(id)); }
+  async updateUser(user) {
+    const users = this.#getStorage();
+    const index = users.findIndex(candidate => candidate.id === user.id);
+    if (index < 0) throw new Error('Usuário não encontrado.');
+    users[index] = { ...users[index], ...user };
+    this.#setStorage(users);
+    return users[index];
+  }
+  async addUser(user) { this.#setStorage([user, ...this.#getStorage()]); }
+  #getStorage() { return JSON.parse(sessionStorage.getItem(this.#storageKey) || '[]'); }
+  #setStorage(users) { sessionStorage.setItem(this.#storageKey, JSON.stringify(users)); }
 }
